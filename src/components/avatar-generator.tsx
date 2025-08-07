@@ -1,10 +1,9 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { Download, Wand2 } from 'lucide-react';
+import { Download, Wand2, Dices } from 'lucide-react';
 import { handleGenerateAvatar } from '@/app/actions';
 import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 
 export default function AvatarGenerator() {
@@ -57,15 +56,16 @@ export default function AvatarGenerator() {
       <div className="w-full max-w-md">
         <Button onClick={onGenerate} disabled={isPending} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg">
             <Wand2 className="mr-2 h-5 w-5" />
-            {isPending ? 'Generating...' : 'Generate'}
+            {isPending ? 'Running dice...' : 'Generate'}
         </Button>
       </div>
       
       <div className="w-full max-w-lg flex flex-col items-center justify-center bg-card rounded-lg border p-6 aspect-square">
         {isPending ? (
-            <div className="w-full h-full flex flex-col items-center justify-center">
-                <Skeleton className="w-full max-w-md h-full max-h-md rounded-lg" />
-                <p className="mt-4 text-muted-foreground animate-pulse">Forging your new avatar...</p>
+            <div className="w-full h-full flex flex-col items-center justify-center text-center text-muted-foreground">
+                <Dices size={64} className="mx-auto mb-4 animate-spin" />
+                <p className="font-semibold">Running the dice...</p>
+                <p className="text-sm">Generating a random avatar for you.</p>
             </div>
         ) : generatedAvatar ? (
             <div className="w-full h-full flex flex-col items-center justify-center gap-4">
