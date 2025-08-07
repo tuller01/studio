@@ -16,6 +16,8 @@ export default function BackgroundAvatars() {
         setAvatarUrls(result.avatarDataUris);
       } else {
         console.error(result.error);
+        // If there's an error, we should probably stop loading
+        // and maybe show a fallback. For now, just stop loading.
       }
       setIsLoading(false);
     }
@@ -23,7 +25,7 @@ export default function BackgroundAvatars() {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-0 opacity-20">
+    <div className="fixed inset-0 z-0 opacity-100">
       <div className="grid grid-cols-4 grid-rows-4 w-full h-full">
         {isLoading &&
           Array.from({ length: 16 }).map((_, i) => (
