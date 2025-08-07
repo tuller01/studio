@@ -57,7 +57,7 @@ export default function AvatarGenerator() {
       <div className="w-full max-w-md">
         <Button onClick={onGenerate} disabled={isPending} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg">
             <Wand2 className="mr-2 h-5 w-5" />
-            {isPending ? 'Generating...' : 'Generate Random Avatar'}
+            {isPending ? 'Generating...' : 'Generate'}
         </Button>
       </div>
       
@@ -86,7 +86,7 @@ export default function AvatarGenerator() {
             <div className="text-center text-muted-foreground">
                 <Wand2 size={48} className="mx-auto mb-4" />
                 <p className="font-semibold">Your generated avatar will appear here.</p>
-                <p className="text-sm">Click "Generate Random Avatar" to begin.</p>
+                <p className="text-sm">Click "Generate" to begin.</p>
             </div>
         )}
       </div>
