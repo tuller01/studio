@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import Image from 'next/image';
 import { Download, Palette, Plus, Settings, Trash2, Wand2 } from 'lucide-react';
 import { handleGenerateAvatar } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -169,7 +168,7 @@ export default function AvatarGenerator() {
             </div>
         ) : generatedAvatar ? (
             <div className="w-full h-full flex flex-col items-center justify-center gap-4">
-                <Image
+                <img
                     src={generatedAvatar}
                     alt="Generated Avatar"
                     width={512}
