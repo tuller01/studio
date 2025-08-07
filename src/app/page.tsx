@@ -8,7 +8,7 @@ export default function Home() {
           Avatar<span className="text-primary">Forge</span>
         </h1>
         <p className="text-muted-foreground mt-2 md:mt-4 text-base sm:text-lg max-w-2xl mx-auto">
-          Craft your unique AI-powered avatar. Select a style, tweak the settings, and let our AI bring your new identity to life.
+          Craft your unique AI-powered avatar. Click the button and let our AI bring your new identity to life with a random style.
         </p>
       </header>
 

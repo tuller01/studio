@@ -1,10 +1,10 @@
 'use server';
 
-import { generateAvatar, type GenerateAvatarInput } from '@/ai/flows/generate-avatar';
+import { generateAvatar } from '@/ai/flows/generate-avatar';
 
-export async function handleGenerateAvatar(input: GenerateAvatarInput): Promise<{ avatarDataUri: string } | { error: string }> {
+export async function handleGenerateAvatar(): Promise<{ avatarDataUri: string } | { error: string }> {
   try {
-    const result = await generateAvatar(input);
+    const result = await generateAvatar();
     if (!result.avatarDataUri) {
       return { error: 'Failed to generate avatar. The AI did not return an image.' };
     }

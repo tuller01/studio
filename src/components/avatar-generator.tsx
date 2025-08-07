@@ -1,11 +1,9 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { Download, Palette, Wand2 } from 'lucide-react';
+import { Download, Wand2 } from 'lucide-react';
 import { handleGenerateAvatar } from '@/app/actions';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 
@@ -13,7 +11,6 @@ export default function AvatarGenerator() {
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
 
-  const [style, setStyle] = useState('Cartoon');
   const [generatedAvatar, setGeneratedAvatar] = useState<string | null>(null);
 
   const downloadAvatar = async (url: string) => {
@@ -42,7 +39,7 @@ export default function AvatarGenerator() {
   const onGenerate = () => {
     setGeneratedAvatar(null);
     startTransition(async () => {
-      const result = await handleGenerateAvatar({ stylePrompt: style });
+      const result = await handleGenerateAvatar();
       if ('error' in result) {
         toast({
             title: "Generation Failed",
@@ -56,39 +53,19 @@ export default function AvatarGenerator() {
   };
   
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <Card className="lg:col-span-1">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Palette /> Avatar Style</CardTitle>
-          <CardDescription>Choose the overall aesthetic for your avatar.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Select value={style} onValueChange={setStyle}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select a style" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Cartoon">Cartoon</SelectItem>
-              <SelectItem value="Realistic">Realistic</SelectItem>
-              <SelectItem value="Abstract">Abstract</SelectItem>
-              <SelectItem value="Pixel Art">Pixel Art</SelectItem>
-              <SelectItem value="Fantasy">Fantasy</SelectItem>
-            </SelectContent>
-          </Select>
-        </CardContent>
-        <CardFooter>
-            <Button onClick={onGenerate} disabled={isPending} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                <Wand2 className="mr-2 h-4 w-4" />
-                {isPending ? 'Generating...' : 'Generate Avatar'}
-            </Button>
-        </CardFooter>
-      </Card>
+    <div className="flex flex-col items-center gap-8">
+      <div className="w-full max-w-md">
+        <Button onClick={onGenerate} disabled={isPending} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg">
+            <Wand2 className="mr-2 h-5 w-5" />
+            {isPending ? 'Generating...' : 'Generate Random Avatar'}
+        </Button>
+      </div>
       
-      <div className="lg:col-span-2 flex flex-col items-center justify-center bg-card rounded-lg border p-6 aspect-square">
+      <div className="w-full max-w-lg flex flex-col items-center justify-center bg-card rounded-lg border p-6 aspect-square">
         {isPending ? (
             <div className="w-full h-full flex flex-col items-center justify-center">
                 <Skeleton className="w-full max-w-md h-full max-h-md rounded-lg" />
-                <p className="mt-4 text-muted-foreground animate-pulse">Forging your avatar...</p>
+                <p className="mt-4 text-muted-foreground animate-pulse">Forging your new avatar...</p>
             </div>
         ) : generatedAvatar ? (
             <div className="w-full h-full flex flex-col items-center justify-center gap-4">
@@ -109,7 +86,7 @@ export default function AvatarGenerator() {
             <div className="text-center text-muted-foreground">
                 <Wand2 size={48} className="mx-auto mb-4" />
                 <p className="font-semibold">Your generated avatar will appear here.</p>
-                <p className="text-sm">Select a style and click "Generate Avatar".</p>
+                <p className="text-sm">Click "Generate Random Avatar" to begin.</p>
             </div>
         )}
       </div>
