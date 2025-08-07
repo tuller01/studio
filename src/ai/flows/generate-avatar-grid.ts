@@ -18,7 +18,6 @@ export async function generateAvatarGrid(): Promise<GenerateAvatarGridOutput> {
   return generateAvatarGridFlow();
 }
 
-const styles = ['Cartoon', 'Realistic', 'Abstract', 'Pixel Art', 'Fantasy', 'Cyberpunk', 'Steampunk', 'Vintage', 'Minimalist', 'Watercolor'];
 const GRID_SIZE = 16;
 
 const generateAvatarGridFlow = ai.defineFlow(
@@ -29,10 +28,9 @@ const generateAvatarGridFlow = ai.defineFlow(
   async () => {
 
     const promises = Array.from({ length: GRID_SIZE }).map(() => {
-        const randomStyle = styles[Math.floor(Math.random() * styles.length)];
         return ai.generate({
             model: 'googleai/gemini-2.0-flash-preview-image-generation',
-            prompt: `Generate a unique, high-quality avatar in a ${randomStyle} style. The avatar should be a small icon.`,
+            prompt: `Generate a unique, high-quality avatar in a random style. The avatar should be a small icon.`,
             config: {
               responseModalities: ['TEXT', 'IMAGE'],
             },
