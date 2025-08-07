@@ -5,7 +5,7 @@ export default function Home() {
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <header className="text-center mb-8 md:mb-12">
         <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl font-bold text-foreground tracking-tight">
-          Avatar<span className="text-primary">Forge</span>
+          nEed <span className="text-primary">Avatar?</span>
         </h1>
         <p className="text-muted-foreground mt-2 md:mt-4 text-base sm:text-lg max-w-2xl mx-auto">
           Craft your unique AI-powered avatar. Click the button and let our AI bring your new identity to life with a random style.
