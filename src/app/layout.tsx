@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'nEed Avatar?',
+  title: 'Need Avatar?',
   description: 'Generate unique AI-powered avatars.',
 };
 
