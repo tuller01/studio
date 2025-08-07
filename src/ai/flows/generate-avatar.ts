@@ -27,7 +27,7 @@ const generateAvatarFlow = ai.defineFlow(
     
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: `Generate a unique, high-quality avatar in a completely random style. Be creative. Pull from different art styles, like pixel art, 3D, cartoon, abstract, realistic, etc.`,
+      prompt: `Generate a single, unique, high-quality avatar in a completely random and unexpected style. Be extremely creative. Pull from different art styles, like pixel art, 3D, cartoon, abstract, realistic, vaporwave, stained glass, claymation, sketch, watercolor, or line art. Surprise me.`,
       config: {
         responseModalities: ['TEXT', 'IMAGE'],
       },
