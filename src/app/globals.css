@@ -82,11 +82,18 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-transparent text-foreground;
   }
 }
 
 html {
   background-color: hsl(var(--background));
-  background-image: linear-gradient(to right top, #d16ba5, #c777b9, #ba83ca, #aa8fd8, #9a9ae1, #8aa7ec, #79b3f4, #69bff8, #52cffe, #41dfff, #46eefa, #5ffbf1);
+  background-image: 
+    radial-gradient(circle at 15% 15%, hsl(var(--primary) / 0.1) 5%, transparent 0),
+    radial-gradient(circle at 85% 15%, hsl(var(--accent) / 0.1) 5%, transparent 0),
+    radial-gradient(circle at 15% 85%, hsl(var(--accent) / 0.1) 5%, transparent 0),
+    radial-gradient(circle at 85% 85%, hsl(var(--primary) / 0.1) 5%, transparent 0),
+    linear-gradient(45deg, hsl(var(--background)), hsl(var(--secondary)));
+  background-blend-mode: normal;
+  background-size: 100px 100px;
 }
