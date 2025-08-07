@@ -1,7 +1,7 @@
 // src/ai/flows/generate-avatar.ts
 'use server';
 /**
- * @fileOverview A flow to generate a unique avatar based on a style prompt and basic settings.
+ * @fileOverview A flow to generate a unique avatar based on a style prompt.
  *
  * - generateAvatar - A function that generates the avatar.
  * - GenerateAvatarInput - The input type for the generateAvatar function.
@@ -13,7 +13,6 @@ import {z} from 'genkit';
 
 const GenerateAvatarInputSchema = z.object({
   stylePrompt: z.string().describe('The style of the avatar (e.g., Cartoon, Realistic, Abstract).'),
-  settings: z.record(z.string(), z.number()).optional().describe('Basic settings to influence avatar generation.'),
 });
 export type GenerateAvatarInput = z.infer<typeof GenerateAvatarInputSchema>;
 
@@ -30,15 +29,9 @@ const prompt = ai.definePrompt({
   name: 'generateAvatarPrompt',
   input: {schema: GenerateAvatarInputSchema},
   output: {schema: GenerateAvatarOutputSchema},
-  prompt: `Generate a unique avatar in the style of {{{stylePrompt}}}. 
+  prompt: `Generate a unique avatar in the style of {{{stylePrompt}}}.
 
-Include the following settings when generating the avatar:
-
-{{#each settings}}
-  {{@key}}: {{@value}}
-{{/each}}
-
-Ensure the generated avatar is a high-quality PNG image.`, 
+Ensure the generated avatar is a high-quality PNG image.`,
 });
 
 const generateAvatarFlow = ai.defineFlow(
@@ -50,7 +43,7 @@ const generateAvatarFlow = ai.defineFlow(
   async input => {
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: input.stylePrompt + (input.settings ? JSON.stringify(input.settings) : ''),
+      prompt: input.stylePrompt,
       config: {
         responseModalities: ['TEXT', 'IMAGE'],
       },
